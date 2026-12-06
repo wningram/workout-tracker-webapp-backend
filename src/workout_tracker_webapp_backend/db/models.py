@@ -9,6 +9,8 @@ class Base(DeclarativeBase):
 
 
 class Workouts(Base):
+    __tablename__ = "workouts"
+
     reps: Mapped[int] = mapped_column()
     sets: Mapped[int] = mapped_column()
     rest_time: Mapped[timedelta] = mapped_column()
@@ -16,11 +18,15 @@ class Workouts(Base):
 
 
 class Locations(Base):
+    __tablename__ = "locations"
+
     name: Mapped[str] = mapped_column(String(30))
     coordinates: Mapped[str] = mapped_column(String(45))
 
 
-class WorkoutSession(Base):
+class WorkoutSessions(Base):
+    __tablename__ = "workout_sessions"
+
     session_date: Mapped[datetime] = mapped_column()
     location: Mapped[Locations] = relationship()
     fatigue_level: Mapped[int] = mapped_column(
@@ -32,9 +38,11 @@ class WorkoutSession(Base):
 
 
 class WorkoutEntries(Base):
+    __tablename__ = "workout_entries"
+
     workout: Mapped[Workouts] = relationship()
     actual_reps: Mapped[int] = mapped_column()
     actual_sets: Mapped[int] = mapped_column()
     average_actual_rest_time: Mapped[timedelta] = mapped_column()
     actual_duration: Mapped[timedelta] = mapped_column()
-    workout_session: Mapped[WorkoutSession] = relationship()
+    workout_session: Mapped[WorkoutSessions] = relationship()
