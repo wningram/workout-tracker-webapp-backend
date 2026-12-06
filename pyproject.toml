@@ -9,6 +9,8 @@ authors = [
 requires-python = "~=3.14.0"
 dependencies = [
     "alembic>=1.20.1",
+    "boto3>=1.44.19",
+    "dotenv>=0.9.9",
     "fastapi==0.162.0",
     "psycopg[binary]>=3.3.9",
     "pwdlib>=0.4.2",
