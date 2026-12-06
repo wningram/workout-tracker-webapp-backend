@@ -1,0 +1,35 @@
+[project]
+name = "workout-tracker-webapp-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Nick Ingram", email = "23691614+wningram@users.noreply.github.com" }
+]
+requires-python = "~=3.14.0"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi==0.162.0",
+    "psycopg[binary]>=3.3.9",
+    "pwdlib>=0.4.2",
+    "pydantic>=2.14.4",
+    "pyjwt[crypto]>=2.15.1",
+    "sphinx>=9.2.0",
+    "sphinx-autodoc-sphinx>=0.1.0a39",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+workout-tracker-webapp-backend = "workout_tracker_webapp_backend.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.24,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.17.0",
+]
